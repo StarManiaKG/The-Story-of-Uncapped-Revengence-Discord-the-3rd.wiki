@@ -24,28 +24,30 @@ Additionally, there are several factors you need to keep in mind when creating a
 
 ***
 
-* **LIGHT (LIGHT_NUMBER)** - The number of the light you're adding. The freeslotted coronas start at 31, but if you want to replace an existing corona, you'll have to read some hardcode to understand the effects of replacing that given light.
-* **TYPE (TYPE_NUMBER)** - The type of light you want this new corona light you're creating to have. There are several types, but for the sake of time, these are the ones you want to know most:<br>
-  * _LIGHT_SPR_ (TYPE_NUMBER **3**), and
-  * _ROCKET_SPR_ (TYPE_NUMBER **19**),
-* **OFFSETX (AMOUNT)** - The X-Axis, or horizontal, offset of this corona. If things aren't exactly lining up, and it's not the developer's _(hi its me again)_ fault that things aren't lining up, you can use this to change the positioning a little bit.
-* **OFFSETY (AMOUNT)** - The Y-Axis, or vertical, offset of this corona. If things aren't exactly lining up, and it's not the developer's _(i'm showing up a lot aren't i)_ fault that things aren't lining up, you can use this to change the positioning a little bit.
-* **CORONACOLOR (BIG_OL_NUMBER_VALUE)** - This will be the color of your corona light.
+* **LIGHT** `(LIGHT_NUMBER)` - The number of the light you're adding. The freeslotted coronas start at 31, but if you want to replace an existing corona, you'll have to read some hardcode to understand the effects of replacing that given light.
+* **TYPE** `(TYPE_NUMBER)` - The type of light you want this new corona light you're creating to have. There are several types, but for the sake of time, these are the ones you want to know most:<br>
+  * _LIGHT_SPR_ `(TYPE_NUMBER 3)`, and
+  * _ROCKET_SPR_ `(TYPE_NUMBER 19)`,
+* **OFFSETX** `(AMOUNT)` - The X-Axis, or horizontal, offset of this corona. If things aren't exactly lining up, and it's not the developer's _(hi its me again)_ fault that things aren't lining up, you can use this to change the positioning a little bit.
+* **OFFSETY** `(AMOUNT)` - The Y-Axis, or vertical, offset of this corona. If things aren't exactly lining up, and it's not the developer's _(i'm showing up a lot aren't i)_ fault that things aren't lining up, you can use this to change the positioning a little bit.
+* **CORONACOLOR** `(BIG_OL_NUMBER_VALUE)` - This will be the color of your corona light.
   * It's supposed to be a RGBA color code, so I recommend you find your color, using a website [(for example, this one)](https://web-toolbox.dev/en/tools/color-converter), and then turning that hex code into a whole number by using a website [(maybe this one)](https://www.rapidtables.com/convert/number/hex-to-decimal.html?x=43FF64D9).
-* **CORONARADIUS (REGULAR_OL_NUMBER_VALUE)** - This will be the radius, or horizontal size, of your corona light.
-* **DYNAMICCOLOR (BIG_OL_NUMBER_VALUE)** - This will be the color of your corona's dynamic light, or the light that shows up on floors and various surfaces (once the feature is actually added).
-  * Follow the **CORONACOLOR** steps, and you should be able to get a number value for this one too.
-* **DYNAMICRADIUS (REGULAR_OL_NUMBER_VALUE)** - This will be the radius, or horizontal size, of your corona's dynamic light, or the light that shows up on floors and various surfaces (once the feature is actually added).
-* **CORONAROUTINE (TEENY_TINY_NUMBER_VALUE)** - This will be the function that the corona will run before being rendered. If that function returns true, then it'll let the corona be added to the map, or otherwise, it won't be.
-  * There's only one **CORONAROUTINE** right now, and that's **CORONAROUTINE 1**. This checks if the object that the corona is coming from happens to be a player.
-* **CORONACOLORINGROUTINE (TEENY_TINY_NUMBER_VALUE)** - This will be the function that sets the corona's color. If that function returns true, then it'll change the color of the corona, or otherwise, it won't.
-  * There's only one **CORONACOLORINGROUTINE** right now, and that's **CORONACOLORINGROUTINE 1**. This routine sets the corona's color to the color of the object that it's coming from.
+* **CORONARADIUS** `(REGULAR_OL_NUMBER_VALUE)` - This will be the radius, or horizontal size, of your corona light.
+* **DYNAMICCOLOR** `(BIG_OL_NUMBER_VALUE)` - This will be the color of your corona's dynamic light, or the light that shows up on floors and various surfaces (once the feature is actually added).
+  * Follow the `CORONACOLOR` steps, and you should be able to get a number value for this one too.
+* **DYNAMICRADIUS** `(REGULAR_OL_NUMBER_VALUE)` - This will be the radius, or horizontal size, of your corona's dynamic light, or the light that shows up on floors and various surfaces (once the feature is actually added).
+* **CORONAROUTINE** `(TEENY_TINY_NUMBER_VALUE)` - This will be the function that the corona will run before being rendered. If that function returns true, then it'll let the corona be added to the map, or otherwise, it won't be.
+  * There's only one `CORONAROUTINE` right now, and that's `CORONAROUTINE 1`. This checks if the object that the corona is coming from happens to be a player.
+* **CORONACOLORINGROUTINE** `(TEENY_TINY_NUMBER_VALUE)` - This will be the function that sets the corona's color. If that function returns true, then it'll change the color of the corona, or otherwise, it won't.
+  * There's only one `CORONACOLORINGROUTINE` right now, and that's `CORONACOLORINGROUTINE 1`. This routine sets the corona's color to the color of the object that it's coming from.
 
 
 ***
 
-With all that out of the way, now you're ready to make your own corona light in a SOC script!
+With all that out of the way, now you're ready to make your own corona light in a SOC script!<br>
 Because I'm nice, here's an outline of a basic SOC script that will help you add a corona light:
+
+***
 
 LIGHT 31<br>
 TYPE = 3<br>
